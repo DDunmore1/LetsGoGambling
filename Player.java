@@ -30,4 +30,10 @@ public class Player {
     public void addBalance(double amount) {
         balance += amount;
     }
+
+    @Override
+    public String toString() {
+        return "Player: " + name + "\nBalance: " + balance + "\nPeak Balance: " + peak;
+    }
+
 }
