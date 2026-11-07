@@ -28,6 +28,8 @@ public class Main{
             in = input.next();
 
         }
+        System.out.println("Bye!");
+        input.close();
     }
 
 
