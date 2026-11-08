@@ -13,11 +13,12 @@ public class Derby {
     public Derby(){
         this.betSize = 0.0;
         this.horses = new String[3];
-    }
-    public void play(Player player){
         horses[0] = "Bob";
         horses[1] = "Steve";
         horses[2] = "Jared";
+    }
+    public void play(Player player){
+        
         Scanner input = new Scanner(System.in);
         System.out.println("\n\n\n");
         System.out.println(">".repeat(50));
@@ -58,18 +59,21 @@ public class Derby {
     public double race() {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         Random rand = new Random();
-        trackLength = 40;
+        trackLength = 50;
         int[] dist = {0, 0, 0};
         String winner = "";
         while(dist[0] < trackLength && dist[1] < trackLength && dist[2] < trackLength){
             dist[0] += rand.nextInt(8);
-            if(dist[0] > trackLength){ dist[0] = trackLength; winner = horses[0];}
+            if(dist[0] >= trackLength){ dist[0] = trackLength; winner = horses[0];}
             dist[1] += rand.nextInt(8);
-            if(dist[1] > trackLength) {dist[1] = trackLength; winner = horses[1];}
+            if(dist[1] >= trackLength) {dist[1] = trackLength; winner = horses[1];}
             dist[2] += rand.nextInt(8);
-            if(dist[2] > trackLength) {dist[2] = trackLength; winner = horses[2];}
+            if(dist[2] >= trackLength) {dist[2] = trackLength; winner = horses[2];}
+            System.out.print("Bob  ");
             printTrack(dist[0]);
+            System.out.print("Steve");
             printTrack(dist[1]);
+            System.out.print("Jared");
             printTrack(dist[2]);
             try{
 
@@ -81,7 +85,7 @@ public class Derby {
 
         }
         System.out.print("\033[3B");
-        System.out.println(winner + " is the Winner!");
+        System.out.println("Wow " + winner + " is the Winner!");
         if(winner.equals(betName)){
             System.out.println("YOU WIN");
             return betSize * 2;
