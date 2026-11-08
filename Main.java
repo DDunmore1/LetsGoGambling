@@ -1,7 +1,10 @@
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class Main{
     public static void main(String[] args){
+        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         System.out.println("Welcome!!");
         //add initialisation stuff here
         Player player = new Player();
@@ -32,7 +35,7 @@ public class Main{
         input.nextLine();
         String in = input.next();
 
-        while(!in.equals("7")){
+        while(!in.equals("6")){
             switch(in){
                 case "1" -> infoPage();
                 case "2" -> {}
@@ -41,14 +44,18 @@ public class Main{
                     Slots slots = new Slots();
                     slots.play(player);
                 }
+                case "5" -> {
+                    Derby derb = new Derby();
+                    derb.play(player);
+                }
 
                 default -> {
                     System.out.println("Invalid input given: System Exiting"); 
-                    in = "7"; 
+                    in = "6"; 
                 }
 
             }
-            if(in.equals("7")){
+            if(in.equals("6")){
                 break;
             }
             menu();
@@ -69,8 +76,7 @@ public class Main{
         System.out.println("3: Roulette");
         System.out.println("4: Slots");
         System.out.println("5: Derby Bets");
-        System.out.println("6: Craps");
-        System.out.println("7: Exit");
+        System.out.println("6: Exit");
         System.out.println("=".repeat(50));
     }
 

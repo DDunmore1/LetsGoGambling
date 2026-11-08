@@ -1,81 +1,105 @@
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Random;
 import java.util.Scanner;
 
 public class Derby {
     private double betSize; //in dollars
     private String betName;
     private String[] horses;
+    private int trackLength;
     
 
     public Derby(){
-        this.betSize = 5.0;
+        this.betSize = 0.0;
+        this.horses = new String[3];
     }
     public void play(Player player){
         horses[0] = "Bob";
         horses[1] = "Steve";
         horses[2] = "Jared";
         Scanner input = new Scanner(System.in);
-        System.out.println("\n\n\n\nWelcome To Derby Horse Racing!");
-        rMenu();
-        System.out.print("Input the number of what you want to do: ");
-        String in = input.next();
-
-        while(!in.equals("3")){
-            switch(in){
-                case "1" -> {
-                    race();
-                }
-                case "2" -> {
-                    System.out.println("\n\n\nWhat horse do you want to bet on?");
-                    System.out.println("1: Bob, 2: Steve, 3: Jared");
-                    System.out.print("Input number of horse (1-3): ");
-                    try {
-                        int num = input.nextInt();
-                        if(num < 1 || num > 3){
-                            throw new ArrayIndexOutOfBoundsException();
-                        }
-                        System.out.print("How much do you want to bet on " + horses[num] + ": ");
-                        double bet = input.nextDouble();
-
-                        this.betName = horses[num];
-                    } catch (ArrayIndexOutOfBoundsException err) {
-                        System.out.println("Invalid horse number: bet not placed");
-                    } catch (Exception e){
-
-                    }
-
-                }
-                case "3" -> {}
-
-                default -> {
-                    System.out.println("Invalid input given Exiting Derby..."); 
-                    in = "3"; 
-                }
-
+        System.out.println("\n\n\n");
+        System.out.println(">".repeat(50));
+        System.out.println("\nWelcome To Derby Horse Racing!\n");
+        System.out.println(">".repeat(50));
+        System.out.println("What horse do you want to bet on?");
+        System.out.println("1: Bob, 2: Steve, 3: Jared");
+        System.out.print("Input number of horse (1-3): ");
+        try {
+            int num = input.nextInt();
+            if(num < 1 || num > 3){
+                throw new ArrayIndexOutOfBoundsException();
             }
-            if(in.equals("3")){
-                break;
+            num--; //for 0 based indexing
+            System.out.println("Current balance: " + player.getBalance());
+            System.out.print("How much do you want to bet on " + horses[num] + ": ");
+            double bet = input.nextDouble();
+            if(bet > player.getBalance()){
+                System.out.println("You don't have enough money for this: exiting Derby");
+                return;
             }
-            rMenu();
-            System.out.print("\nInput what you want to do next: ");
-            input.nextLine();
-            in = input.next();
+            this.betSize = bet;
+            player.addBalance(-betSize);
+
+            this.betName = horses[num];
+        } catch (ArrayIndexOutOfBoundsException err) {
+            System.out.println("Invalid horse number: bet not placed");
+            return;
+        } catch (Exception e){
+            System.out.println("Invalid input given: bet not placed");
+            return;
+        }
+        player.addBalance(race());
+        
+    }
+
+
+    public double race() {
+        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
+        Random rand = new Random();
+        trackLength = 40;
+        int[] dist = {0, 0, 0};
+        String winner = "";
+        while(dist[0] < trackLength && dist[1] < trackLength && dist[2] < trackLength){
+            dist[0] += rand.nextInt(8);
+            if(dist[0] > trackLength){ dist[0] = trackLength; winner = horses[0];}
+            dist[1] += rand.nextInt(8);
+            if(dist[1] > trackLength) {dist[1] = trackLength; winner = horses[1];}
+            dist[2] += rand.nextInt(8);
+            if(dist[2] > trackLength) {dist[2] = trackLength; winner = horses[2];}
+            printTrack(dist[0]);
+            printTrack(dist[1]);
+            printTrack(dist[2]);
+            try{
+
+                Thread.sleep(500);
+            } catch (InterruptedException e){
+                Thread.currentThread().interrupt();
+            }
+            if(dist[0] < trackLength && dist[1] < trackLength && dist[2] < trackLength) System.out.print("\033[3A");
 
         }
-
+        System.out.print("\033[3B");
+        System.out.println(winner + " is the Winner!");
+        if(winner.equals(betName)){
+            System.out.println("YOU WIN");
+            return betSize * 2;
+        }
+        return 0;
     }
 
-    public void rMenu(){
-        System.out.println(">".repeat(50));
-        System.out.println("1: Racing Time!");
-        System.out.println("2: Place Bets");
-        System.out.println("3: Quit (Not Recommended)");
-        System.out.println("Here are the Racing Horses:");
-        System.out.println("1: " + horses[0] + ", 2: " + horses[1] + ", 3: " + horses[2]);
-        System.out.println("Current Bet: $" + betSize + " on " + betName);
-        System.out.println(">".repeat(50));
-    }
-
-    public void race(){
-        
+    public void printTrack(int dist){
+        String s = "";
+        for(int i = 0; i <= trackLength; i++){
+            if(dist == i){
+                s += ">>'>";
+            }
+            else{
+                s += "_";
+            }
+        }
+        s += ":FINISH";
+        System.out.println(s);
     }
 }
