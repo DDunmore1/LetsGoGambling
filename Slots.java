@@ -17,20 +17,26 @@ public class Slots {
         Scanner input = new Scanner(System.in);
         System.out.println("\n\n\n\nWelcome To Slots!");
         rMenu();
+        System.out.println("Current Balance: " + player.getBalance());
         System.out.print("Input the number of what you want to do: ");
         String in = input.next();
 
         while(!in.equals("3")){
             switch(in){
                 case "1" -> {
-                    spin();
+                    if(betSize > player.getBalance()){
+                        System.out.println("You don't have enough money for this. Exiting Slots...");
+                        return;
+                    }
+                    player.addBalance(-betSize);
+                    player.addBalance(spin());
                 }
                 case "2" -> {
-                    System.out.println("\n\n\nNew bet size must be between $2 and $20");
+                    System.out.println("\n\n\nNew bet size must be between $2 and $50");
                     System.out.print("Input new bet size: ");
                     try {
                         double bet = input.nextDouble();
-                        if(bet < 2 || bet > 20){
+                        if(bet < 2 || bet > 50){
                             throw new Exception();
                         }
                         this.betSize = bet;
@@ -51,6 +57,7 @@ public class Slots {
                 break;
             }
             rMenu();
+            System.out.println("Current Balance: " + player.getBalance());
             System.out.print("\nInput what you want to do next: ");
             input.nextLine();
             in = input.next();
@@ -68,7 +75,7 @@ public class Slots {
         System.out.println("[]".repeat(30));
     }
 
-    public void spin(){
+    public double spin(){
         String[] possibilities = {"Win", "nah", "nah", "nah", "nah"};
         String[] finals = new String[3];
         Random rand = new Random();
@@ -87,23 +94,23 @@ public class Slots {
             System.out.print("[" + finals[1] + "]");
             Thread.sleep(1000);
             System.out.print("[" + finals[2] + "]");
-            
+            BigDecimal bd = BigDecimal.valueOf(0);
             switch(count){
                 case 0 -> {
                     System.out.println(" Ohh better luck next time...");
                 }
                 case 1 -> {
-                    BigDecimal bd = BigDecimal.valueOf(betSize / 3);
+                    bd = BigDecimal.valueOf(betSize / 3);
                     bd = bd.setScale(2, RoundingMode.HALF_UP);
                     System.out.println(" Not too shabby: you win $" + bd);
                 }
                 case 2 -> {
-                    BigDecimal bd = BigDecimal.valueOf(betSize * 2);
+                    bd = BigDecimal.valueOf(betSize * 2);
                     bd = bd.setScale(2, RoundingMode.HALF_UP);
                     System.out.println(" Not too shabby: you win $" + bd);
                 }
                 case 3 -> {
-                    BigDecimal bd = BigDecimal.valueOf(betSize * 10);
+                    bd = BigDecimal.valueOf(betSize * 10);
                     bd = bd.setScale(2, RoundingMode.HALF_UP);
                     System.out.println(" Not too shabby: you win $" + bd);
                 }
@@ -111,9 +118,11 @@ public class Slots {
 
             }
             Thread.sleep(3000);
+            return bd.doubleValue();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
 
         }
+        return 0;
     }
 }

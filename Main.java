@@ -5,6 +5,7 @@ public class Main{
         System.out.println("Welcome!!");
         //add initialisation stuff here
         Player player = new Player();
+        player.setBalance(1000);
         Scanner input = new Scanner(System.in);
         System.out.print("Enter Name: ");
         String name = input.next();
