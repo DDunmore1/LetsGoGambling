@@ -35,7 +35,7 @@ public class Card{
 
     @Override
     public String toString(){
-        return "Name: " + this.name + "\nSuite: " + this.suite + "\nId: " + this.id;
+        return this.name + " of " + this.suite;
     }
 
 

@@ -35,7 +35,10 @@ public class Main{
         while(!in.equals("7")){
             switch(in){
                 case "1" -> infoPage();
-                case "2" -> {}
+                case "2" -> {
+                    Blackjack bj = new Blackjack();
+                    bj.play(player);
+                }
                 case "3" -> {}
                 case "4" -> {
                     Slots slots = new Slots();
